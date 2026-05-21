@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频转 GIF 高级工具</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>视频转 GIF 高级工具</h1>
+
+        <div id="upload-box" class="upload-box">
+            <p>将视频文件拖拽到此处</p>
+            <p>或</p>
+            <button id="browse-btn">选择文件</button>
+            <input type="file" id="video-input" accept="video/*" hidden>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p id="loading-text">处理中...</p>
+        </div>
+
+        <div id="editor-panel" class="editor-panel" style="display: none;">
+
+            <table class="layout-table">
+                <tr>
+                    <td class="video-cell">
+                        <div class="video-preview-container">
+                            <div id="video-wrapper" class="video-wrapper">
+                                <video id="video-preview" preload="auto" controls></video>
+                                <div id="crop-box">
+                                    <div class="resize-handle nw"></div>
+                                    <div class="resize-handle ne"></div>
+                                    <div class="resize-handle sw"></div>
+                                    <div class="resize-handle se"></div>
+                                    <div class="resize-handle n"></div>
+                                    <div class="resize-handle s"></div>
+                                    <div class="resize-handle w"></div>
+                                    <div class="resize-handle e"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="controls-cell">
+                        <div class="controls">
+                            <h3>参数调整</h3>
+                            <div class="control-group">
+                                <label for="toggle-crop-box" class="toggle-crop-label">
+                                    <input type="checkbox" id="toggle-crop-box" checked> 显示裁剪框
+                                </label>
+                            </div>
+                            
+                            <div class="control-group">
+                                <label>裁剪参数</label>
+                                <div class="input-grid">
+                                    <span>X: <input type="number" id="crop-x" value="0"></span>
+                                    <span>Y: <input type="number" id="crop-y" value="0"></span>
+                                    <span>宽: <input type="number" id="crop-w" value="0"></span>
+                                    <span>高: <input type="number" id="crop-h" value="0"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="control-group">
+                                <label>时间范围</label>
+                                <div class="range-group">
+                                    <span>开始: <b id="start-time-display">0.000 s</b></span>
+                                    <input type="range" id="start-time-slider" min="0" value="0" step="0.001">
+                                </div>
+                                <div class="range-group">
+                                    <span>结束: <b id="end-time-display">5.000 s</b></span>
+                                    <input type="range" id="end-time-slider" min="0" value="5" step="0.001">
+                                </div>
+                            </div>
+                            
+                            <div class="control-group">
+                                <label>GIF 参数</label>
+                                 <div class="input-grid">
+                                    <span>宽度: <input type="number" id="scale-w" value="300" step="10"> px</span>
+                                    <span>帧率: <input type="number" id="fps" value="12" min="1" max="60"> fps</span>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="enable-compression" class="toggle-crop-label" style="font-weight: bold; margin-bottom: 15px; color: #34495e;">
+                                    <input type="checkbox" id="enable-compression" checked> 启用 GIF 压缩 (Gifsicle)
+                                </label>
+                                <div id="compression-options" style="display: block;">
+                                    <div class="range-group">
+                                        <span>优化等级: <b id="compression-level-display">3</b></span>
+                                        <input type="range" id="compression-level" min="1" max="3" value="3" step="1">
+                                    </div>
+                                    <div class="range-group">
+                                        <span>有损压缩: <b id="lossy-level-display">80</b> (0=无损)</span>
+                                        <input type="range" id="lossy-level" min="0" max="200" value="80" step="10">
+                                    </div>
+                                    <div class="input-grid">
+                                        <span>颜色数: <input type="number" id="colors-count" value="256" min="2" max="256"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="control-group">
+                                <button id="convert-btn" class="convert-btn">生成 GIF</button>
+                            </div>
+                            </div>
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+
+        <div id="result-box" class="result-box" style="display: none;">
+            <h2>转换成功!</h2>
+            <img id="result-gif" src="" alt="生成的 GIF">
+            <a id="download-link" href="" download="converted.gif">下载 GIF</a>
+            <button id="reset-btn" class="convert-btn">转换另一个视频</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
